@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shipping Details - Brew is Life</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/nav2.css">
+    <link rel="stylesheet" href="css/brewislife.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/java.css">
+    <link rel="stylesheet" href="css/review.css">
+    <link rel="stylesheet" href="css/shipping.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Staatliches&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script src="https://kit.fontawesome.com/e70249efea.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div id="menu-icon" style="font-size: 25px;">&#9776</div>
+            <ul class="navbar">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+                <li>
+                    <a href="drinks.html">Menu<img class="dropdown white-arrow" src="img/arrowdown.png"></a>
+                    <ul class="dropdown-content">
+                        <li><a href="drinks.html">DRINKS</a></li>
+                        <li><a href="meals.html">ALL DAY MENUS</a></li>
+                        <li><a href="desserts.html">PASTRIES</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="about.html">About Us<img class="dropdown white-arrow" src="img/arrowdown.png"></a>
+                    <ul class="dropdown-content">
+                        <li><a href="about.html">BRAND STORY</a></li>
+                        <li><a href="location.html">OUR CAFES</a></li>
+                        <li><a href="wholesale.html">WHOLESALE</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="products.html">Our Products</a>
+                </li>
+            </ul>
+            <h2 class="logo">
+                <a href="index.html">BREW IS LIFE.</a>
+            </h2>
+
+            <button id="searchbut" class="openBtn" onclick="openSearch()"><img id="searchImage"
+                    src="img/searchbut_black.png"> </button>
+
+            <div id="myOverlay" class="overlay">
+                <span class="closebtn" onclick="closeSearch()" title="Close Overlay">&#10005</span>
+                <div class="search-box">
+                    <div class="row2">
+                        <input type="text" id="input-box" placeholder="Look for anything..." autocomplete="off">
+                        <form action="products.html"><button><img src="img/searchbut_grey.png"></button>
+                        </form>
+                    </div>
+                    <div class="result-box">
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <body>
+        <div class="container3">
+            <h2>
+                KINDLY FILL IN YOUR DETAILS.
+            </h2>
+        </div>
+        <div class="container13">
+            <form id="shipping-form">
+                <h2>Contact</h2>
+                <div class="input_box">
+                    <input type="email" placeholder="Email" id="email" name="email" required>
+                </div>
+
+                <h2>Delivery Method</h2>
+                <div class="shipmethod">
+                    <label for="delmethod1" class="radio">
+                        <input type="radio" name="shipping" id="delmethod1" class="radioinput" required>
+                        <div class="radiobutton"></div>
+                        Shipping
+                    </label>
+
+                    <label for="delmethod2" class="radio">
+                        <input type="radio" name="shipping" id="delmethod2" class="radioinput" required>
+                        <div class="radiobutton"></div>
+                        Pick Up
+                    </label>
+                </div>
+
+                <div class="codform" style="display: none;">
+                    <h2>Current locations available for pick up:</h2>
+                    <div class="codlocation">
+                        <label for="pickuplocation1" class="radio">
+                            <input type="radio" name="pickuplocation" id="pickuplocation1" class="radioinput"
+                                value="Petaling Jaya">
+                            <div class="radiobutton"></div>
+                            Petaling Jaya
+                        </label>
+
+                        <label for="pickuplocation2" class="radio">
+                            <input type="radio" name="pickuplocation" id="pickuplocation2" class="radioinput"
+                                value="Kuala Lumpur (The Linc)">
+                            <div class="radiobutton"></div>
+                            Kuala Lumpur (The LINC)
+                        </label>
+                    </div>
+                    <h2>Please select your date of arrival:</h2>
+                    <input type="date" name="pickuptime" id="pickuptime">
+                </div>
+
+                <div class="shipform">
+                    <h2>Shipping Address</h2>
+                    <select id="country" name="country" required>
+                        <option value="" selected>Country</option>
+                        <option value="usa">Malaysia</option>
+                    </select><br>
+
+                    <div class="custname">
+                        <div class="input_box">
+                            <input type="text" placeholder="First Name" id="fname" name="fname" required>
+                        </div>
+
+                        <div class="input_box">
+                            <input type="text" placeholder="Last Name" id="lname" name="lname" required>
+                        </div>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="text" placeholder="Company (optional)" id="company" name="company">
+                    </div>
+
+                    <div class="input_box">
+                        <input type="text" placeholder="Address" id="address" name="address" required>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="text" placeholder="Apartment, suite, etc (optional) " id="address" name="address">
+                    </div>
+
+                    <div class="custaddress">
+                        <div class="input_box">
+                            <input type="number" placeholder="Postcode" id="pcode" name="pcode" required>
+                        </div>
+
+                        <div class="input_box">
+                            <input type="text" placeholder="City" id="city" name="city" required>
+                        </div>
+
+                        <select id="country" name="country" required>
+                            <option value="" selected>State</option>
+                            <option value="usa">Selangor</option>
+                            <option value="usa">Johor</option>
+                            <option value="usa">Kedah</option>
+                            <option value="usa">Kelantan</option>
+                            <option value="usa">Kuala Lumpur</option>
+                            <option value="usa">Malacca</option>
+                            <option value="usa">Negeri Sembilan</option>
+                            <option value="usa">Pahang</option>
+                            <option value="usa">Penang</option>
+                            <option value="usa">Perak</option>
+                            <option value="usa">Perlis</option>
+                            <option value="usa">Sabah</option>
+                            <option value="usa">Sarawak</option>
+                            <option value="usa">Terengganu</option>
+                        </select>
+                    </div>
+
+                    <div class="input_box">
+                        <input type="tel" placeholder="Phone Number" id="pnumber" name="pnumber" required>
+                    </div>
+                </div>
+
+                <h2>Payment Method</h2>
+                <div class="paymethod">
+                    <label for="paymethod1" class="radio">
+                        <input type="radio" name="payment" id="paymethod1" class="radioinput">
+                        <div class="radiobutton"></div>
+                        Credit Card
+                    </label>
+
+                    <label for="paymethod2" class="radio">
+                        <input type="radio" name="payment" id="paymethod2" class="radioinput">
+                        <div class="radiobutton"></div>
+                        Cash on Delivery
+                    </label>
+                </div>
+
+                <div class="creditpayment" style="display: none;">
+                    <h2>We Accept</h2>
+                    <div class="cardcontainer">
+                        <img src="img/cards.jpg" alt="cards">
+                    </div>
+
+                    <div class="custname">
+                        <div class="input_box">
+                            <input type="text" placeholder="Name on card" id="cardname" name="cardname" size="25"
+                                required>
+                        </div>
+
+                        <div class="input_box">
+                            <input type="text" placeholder="Card Number: XXXX XXXX XXXX XXXX" id="cardnum"
+                                name="cardnum" max="16" maxlength="16" required>
+                        </div>
+                    </div>
+                    <div class="custname">
+                        <div class="input_box">
+                            <input type="month" id="expdate" name="expdate" required>
+                        </div>
+
+                        <div class="input_box">
+                            <input type="text" placeholder="CVV: XXX" id="cvv" name="cvv" maxlength="3" size="3"
+                                required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" id="submitButton">BUY IT NOW</button>
+            </form>
+        </div>
+
+        <script>
+            // Get references to the radio inputs and the divs to show/hide
+            const creditCardRadio = document.getElementById('paymethod1');
+            const cashOnDeliveryRadio = document.getElementById('paymethod2');
+            const creditPaymentDiv = document.querySelector('.creditpayment');
+            const codFormDiv = document.querySelector('.codform');
+            const shipformDiv = document.querySelector('.shipform');
+            const shippingRadioShipping = document.getElementById('delmethod1');
+            const shippingRadioPickUp = document.getElementById('delmethod2');
+            const form = document.getElementById('shipping-form'); // Get the form element
+
+            // Function to hide the creditpayment div
+            function hideCreditPayment() {
+                creditPaymentDiv.style.display = 'none';
+            }
+
+            // Function to show the creditpayment div
+            function showCreditPayment() {
+                creditPaymentDiv.style.display = 'block';
+            }
+
+            // Function to hide the codform div
+            function hideCodForm() {
+                codFormDiv.style.display = 'none';
+            }
+
+            // Function to show the codform div
+            function showCodForm() {
+                codFormDiv.style.display = 'block';
+            }
+
+            // Function to hide the shipform div
+            function hideShipForm() {
+                shipformDiv.style.display = 'none';
+            }
+
+            // Function to show the shipform div
+            function showShipForm() {
+                shipformDiv.style.display = 'block';
+            }
+
+            // Add event listeners to the radio inputs for payment method
+            creditCardRadio.addEventListener('change', function () {
+                // If the "Credit Card" radio is selected, show the creditpayment div and hide the codform div
+                if (creditCardRadio.checked) {
+                    showCreditPayment();
+                } else {
+                    hideCreditPayment();
+                }
+            });
+
+            cashOnDeliveryRadio.addEventListener('change', function () {
+                // If the "Cash on Delivery" radio is selected, hide the creditpayment div and show the codform div
+                if (cashOnDeliveryRadio.checked) {
+                    hideCreditPayment();
+                } else {
+                    hideCodForm();
+                }
+            });
+
+            // Add event listener to the "Pick Up" radio
+            shippingRadioPickUp.addEventListener('change', function () {
+                // If the "Pick Up" radio is selected, hide the shipform div and show the codform div
+                if (shippingRadioPickUp.checked) {
+                    hideShipForm();
+                    showCodForm();
+                } else {
+                    showShipForm();
+                }
+            });
+
+            // Add event listener to the "Shipping" radio
+            shippingRadioShipping.addEventListener('change', function () {
+                // If the "Shipping" radio is selected, show the shipform div and hide the codform div
+                if (shippingRadioShipping.checked) {
+                    showShipForm();
+                    hideCodForm();
+                } else {
+                    hideShipForm();
+                }
+            });
+
+            // Add a click event listener to the "BUY IT NOW" button
+            document.getElementById("submitButton").addEventListener("click", function (event) {
+                // Prevent the default form submission behavior
+                event.preventDefault();
+
+                // Submit the form using the form's submit() method
+                form.submit();
+
+                // Display an alert to inform the user that the order has been placed
+                alert("Order placed! Thank you for your purchase.");
+            });
+        </script>
+
+
+
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="footer-col">
+                        <h3>
+                            About us
+                        </h3>
+                        <ul>
+                            <h2 class="logofoot">
+                                <a href="index.html">BREW IS LIFE.</a>
+                            </h2>
+                            <br>
+                            <br>
+                            <li>Our vision is to become an excellent coffee company that inspires people and
+                                beyond,
+                                encouraging people to change their perception of coffee and baristas.</li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>
+                            Quick Links
+                        </h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="privacy.html">Privacy Policy</a></li>
+                            <li><a href="return.html">Return & Refund Policy</a></li>
+                            <li><a href="terms.html">Terms of Use</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>
+                            Contact Us
+                        </h3>
+                        <ul>
+                            <li>Phone:<br><a href="tel:+60127857687">03-28568287</a></li>
+                            <li>WhatsApp:<br><a href="tel:+601116882325">011-16882325</a></li>
+                            <li>Email:<br><a href="mailto: info@brewislife.com"> info@brewislife.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>
+                            Location & Operating Hours
+                        </h3>
+                        <ul>
+                            <li>
+                                <a href="https://goo.gl/maps/1kG3uGhWcaSwjXQG7">
+                                    <u>Petaling Jaya</u> <br>
+                                    1, Jalan PJU 3/50, Sunway Damansara, 47810 Petaling Jaya, Selangor<br> </a>
+
+                                <br>
+
+                                <a
+                                    href="https://www.google.com/maps/place/BEAN+BROTHERS+KL/@3.1598853,101.7208379,17z/data=!3m1!4b1!4m6!3m5!1s0x31cc37bc6ad1bd6b:0x70d04bf09cff6598!8m2!3d3.1598853!4d101.7208379!16s%2Fg%2F11g_yfpj8k?entry=ttu">
+                                    <u>Kuala Lumpur (The LINC)</u> <br>
+                                    G-1, The Linc, Jalan Tun Razak, 50400 Kuala Lumpur <br> </a>
+
+                                <br>
+
+                                Monday to Sunday <br>
+
+                                : 0830 - 2000
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <script src="menu.js" defer></script>
+        <script src="animate.js"></script>
+        <script src="search.js"></script>
+        <script src="searchfunc.js"></script>
+        <script src="nav.js"></script>
+        <script src="nav2.js"></script>
+        <script src="product.js"></script>
+    </body>
+
+</html>
